@@ -45,7 +45,7 @@ F-30 і F-40 (SRS 1.1) вимагають показувати лише номе
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Мозговой Артем(рецензент, дата)10.12.2026
 
 ## BUG-002
 
@@ -75,7 +75,7 @@ F-90 (SRS 1.1): створений номер з'являється в адмі�
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:**Мозговой Артем(рецензент, дата)10.12.2026
 
 ## BUG-003
 
@@ -105,7 +105,7 @@ F-40 (SRS 1.1): запит на зайнятий номер отримує по�
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Мозговой Артем(рецензент, дата)10.12.2026
 
 ## BUG-004
 
@@ -135,7 +135,7 @@ GUI-60 (SRS 1.1) вимагає, щоб кожна помилка вказува
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Мозговой Артем(рецензент, дата)10.12.2026
 
 ## BUG-005
 
@@ -165,7 +165,7 @@ F-70 (SRS 1.1): за некоректних даних над кнопкою п�
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Мозговой Артем(рецензент, дата)10.12.2026
 
 ## BUG-006
 
