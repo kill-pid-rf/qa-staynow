@@ -195,7 +195,7 @@ GUI-70 (SRS 1.1): при неправильних облікових даних 
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Копєйка Максим, 10.12.2026
 
 ## BUG-007
 
@@ -224,7 +224,7 @@ F-85 (SRS 1.1): після Logout система повертає на стор�
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Копєйка Максим, 10.12.2026
 
 ## BUG-008
 
@@ -254,7 +254,7 @@ demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.202
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Копєйка Максим, 10.12.2026
 
 ## BUG-009
 
@@ -283,7 +283,7 @@ F-50 (SRS 1.1): на сторінці номера є календар із ви
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Копєйка Максим, 10.12.2026
 
 ## BUG-010
 
@@ -312,5 +312,5 @@ demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.202
 
 demo https://automationintesting.online, restful-booker-platform v2.2, 06.12.2026; Chromium 156.0.8078.129 (вбудований браузер Claude Desktop), macOS, 1440×900, мова ru; гість без входу або admin / password
 
-**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** _(рецензент, дата)_
+**Reporter:** Панасенко  **Date:** 06.12.2026  **Status:** New  **Reviewer:** Копєйка Максим, 10.12.2026
 
