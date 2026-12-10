@@ -20,7 +20,7 @@ class ContactFormUiTest extends UiTestBase {
         driver.findElement(By.id("phone")).sendKeys(phone);
         driver.findElement(By.id("subject")).sendKeys(subject);
         driver.findElement(By.id("description")).sendKeys(message);
-        driver.findElement(By.xpath("//button[normalize-space()='Submit']")).click();
+        scrollAndClick(By.xpath("//button[normalize-space()='Submit']"));
     }
 
     @Test

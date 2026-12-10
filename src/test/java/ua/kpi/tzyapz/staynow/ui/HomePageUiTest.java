@@ -3,6 +3,8 @@ package ua.kpi.tzyapz.staynow.ui;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -44,11 +46,9 @@ class HomePageUiTest extends UiTestBase {
         driver.get(BASE_URL + "/");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".room-card")));
         List<WebElement> dates = driver.findElements(By.cssSelector("#booking input.form-control"));
-        dates.get(0).clear();
-        dates.get(0).sendKeys("05/04/2027");
-        dates.get(1).clear();
-        dates.get(1).sendKeys("07/04/2027");
-        driver.findElement(By.xpath("//button[normalize-space()='Check Availability']")).click();
+        typeDate(dates.get(0), "05/04/2027");
+        typeDate(dates.get(1), "07/04/2027");
+        scrollAndClick(By.xpath("//button[normalize-space()='Check Availability']"));
 
         wait.until(ExpectedConditions.attributeContains(
                 By.cssSelector(".room-card a.btn"), "href", "checkin=2027-04-05"));
@@ -57,5 +57,21 @@ class HomePageUiTest extends UiTestBase {
         for (WebElement link : links) {
             assertTrue(link.getAttribute("href").contains("checkout=2027-04-07"), link.getAttribute("href"));
         }
+    }
+
+    /**
+     * Поле дати на demo — React-datepicker: clear() не скидає його стан, тому старе
+     * значення стирається клавішами, а календар закривається Escape, щоб не
+     * перекривати кнопку «Check Availability».
+     */
+    private void typeDate(WebElement field, String value) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", field);
+        field.sendKeys(Keys.END);
+        for (int i = 0; i < 12; i++) {
+            field.sendKeys(Keys.BACK_SPACE);
+        }
+        field.sendKeys(value);
+        field.sendKeys(Keys.ESCAPE);
     }
 }

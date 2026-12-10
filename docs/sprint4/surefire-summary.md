@@ -17,4 +17,17 @@ Tests run: 54, Failures: 7, Errors: 0, Skipped: 0
 
 Усі 7 падінь відповідають зареєстрованим дефектам модуля ([module-defects.md](module-defects.md)); падінь через помилки тестів немає.
 
-UI-тести (`@Tag("ui")`) за замовчуванням вимкнені; запуск: `mvn test -DexcludedGroups=none`. Результат UI-прогону додається окремим розділом після запуску на машині з Chrome.
+UI-тести (`@Tag("ui")`) за замовчуванням вимкнені; запуск: `mvn test -DexcludedGroups=none -Dtest='*UiTest'`.
+
+## Прогін UI-тестів WebDriver
+
+**Дата:** 10.12.2026. **Виконавець:** Панасенко Антон. **Середовище:** macOS 26.7 (arm64), Google Chrome 160.0.8195.19, Selenium 4.21.0, JDK 27 (release 17), Maven 3.10.2; demo https://automationintesting.online; headless, 1440×900.
+
+| Тест-клас | Запусків | Failures | Errors |
+|---|---|---|---|
+| HomePageUiTest | 2 | 0 | 0 |
+| ContactFormUiTest | 2 | 0 | 0 |
+| AdminLoginUiTest | 2 | 0 | 0 |
+| **Разом** | **6** | **0** | **0** |
+
+Перший прогін: 3 з 6 з помилкою `ElementClickInterceptedException` (кнопки «Check Availability» і «Submit» перекривались іншим елементом сторінки) і `TimeoutException` у TC-005 (поле дати React-datepicker не очищалося `clear()`). Це помилки тестів, а не продукту: у ручному прогоні спринту 3 TC-005, TC-012, TC-013 пройшли. Виправлення: метод `UiTestBase.scrollAndClick` (прокручування в центр, за перекриття — клік через JavaScript) і `HomePageUiTest.typeDate` (стирання значення клавішами, закриття календаря Escape). Повторний прогін — 6 з 6 пройшли.
