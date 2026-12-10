@@ -13,4 +13,4 @@
 
 Разом 6 UI-тестів (норматив для 3 осіб — 4).
 
-Selenium IDE: проєкт [../../selenium-ide/staynow.side](../../selenium-ide/staynow.side) — сценарії TC-012 і TC-017; експорт у Java JUnit — `selenium-ide/export/`.
+Selenium IDE: проєкт [../../selenium-ide/staynow.side](../../selenium-ide/staynow.side) — сценарії TC-012 і TC-017. Прогін у Selenium IDE та експорт у Java JUnit не виконано: станом на 10.12.2026 розширення Selenium IDE недоступне в Chrome Web Store (знято під час переходу Chrome на Manifest V3); доступна лише версія для Firefox. Ті самі сценарії TC-012 і TC-017 автоматизовано у WebDriver (`ContactFormUiTest`, `AdminLoginUiTest`) і пройдено 10.12.2026 — див. [surefire-summary.md](surefire-summary.md).
