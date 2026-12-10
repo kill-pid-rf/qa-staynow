@@ -1,0 +1,205 @@
+{
+  "id": "30f60e63-8f3b-475c-bd6a-36b07d219356",
+  "version": "2.0",
+  "name": "staynow",
+  "url": "https://automationintesting.online",
+  "tests": [
+    {
+      "id": "8d965d05-9102-493c-b047-b09fed3a1be3",
+      "name": "TC-012 contact form minimal lengths",
+      "commands": [
+        {
+          "id": "789129ef-9b28-4dab-8d40-2c1e71dc71ef",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fc1f8ada-ee64-4b61-8c9f-8539e7713ca6",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1440x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d90fdbf-9930-4fbc-8c97-511a852e24d0",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "de9042fb-d5f3-47b7-b128-d75890be8e6f",
+          "comment": "",
+          "command": "type",
+          "target": "id=name",
+          "targets": [],
+          "value": "Oksana Test"
+        },
+        {
+          "id": "d6d8aec6-05dc-44b8-80e8-bc335399fceb",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "oksana.test@example.com"
+        },
+        {
+          "id": "1a98632a-6e96-4c48-bcf8-69b5935ee3d7",
+          "comment": "",
+          "command": "type",
+          "target": "id=phone",
+          "targets": [],
+          "value": "38050123456"
+        },
+        {
+          "id": "25f506aa-5895-4d50-839f-7a451f716501",
+          "comment": "",
+          "command": "type",
+          "target": "id=subject",
+          "targets": [],
+          "value": "Hello"
+        },
+        {
+          "id": "bb6ff591-acca-412d-9053-22891cf60b08",
+          "comment": "",
+          "command": "type",
+          "target": "id=description",
+          "targets": [],
+          "value": "Test message 20 chr."
+        },
+        {
+          "id": "852e831b-68eb-4244-a0df-1e5046da90be",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5a89a0bd-5848-4486-829c-3bea225d149b",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(text(),'Thanks for getting in touch')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "aed86c6e-1547-416d-9189-706ad0586cac",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//*[contains(text(),'Thanks for getting in touch')]",
+          "targets": [],
+          "value": "Thanks for getting in touch Oksana Test!"
+        },
+        {
+          "id": "9f4ffd42-c70c-4af8-bff0-bf31d0b93534",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[@id='contact']//*[text()='Hello']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "9a510adf-9f0e-462c-85b8-0ba9e7c940a7",
+      "name": "TC-017 admin login",
+      "commands": [
+        {
+          "id": "4ceff481-9ba5-429f-9753-11d3cc4fd12a",
+          "comment": "",
+          "command": "open",
+          "target": "/admin",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a4ab343a-81a6-4de1-a38c-2659a14f9b49",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1440x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b22251dc-698a-4766-8b0d-31b8b437f9a8",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=username",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "eec8ae59-c880-4860-b00e-6144096b1a21",
+          "comment": "",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "41aa927c-0767-4a53-83c2-c9904f7e0afd",
+          "comment": "",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "917a8821-5833-492c-86db-c5251c38ae49",
+          "comment": "",
+          "command": "click",
+          "target": "id=doLogin",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53c52252-01b3-41aa-88f7-6bb59a4ea9a6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=createRoom",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "be9cc99d-2e67-4753-8f2d-7be36c3cfb42",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[normalize-space()='Logout']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7dac586f-e26c-4c40-abdd-6d8da56d8689",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Logout']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "283e31c0-5615-4ab2-810a-ba8a877cb3be",
+      "name": "StayNow smoke",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "8d965d05-9102-493c-b047-b09fed3a1be3",
+        "9a510adf-9f0e-462c-85b8-0ba9e7c940a7"
+      ]
+    }
+  ],
+  "urls": [
+    "https://automationintesting.online/"
+  ],
+  "plugins": []
+}
