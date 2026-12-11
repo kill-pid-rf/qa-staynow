@@ -17,6 +17,8 @@
     <selenium.version>4.21.0</selenium.version>
     <!-- UI-тести (тег "ui") за замовчуванням не запускаються: mvn test -DexcludedGroups=none -->
     <excludedGroups>ui</excludedGroups>
+    <!-- Код модуля, на якому йдуть тести. За замовчуванням v1; профіль v2 (mvn clean test -Pv2) — модуль v2 -->
+    <module.src>src/main/java</module.src>
   </properties>
 
   <dependencies>
@@ -35,6 +37,7 @@
   </dependencies>
 
   <build>
+    <sourceDirectory>${module.src}</sourceDirectory>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -51,4 +54,14 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- Спринт 5: регресія — ті самі тести на модулі v2 -->
+    <profile>
+      <id>v2</id>
+      <properties>
+        <module.src>code/v2/src/main/java</module.src>
+      </properties>
+    </profile>
+  </profiles>
 </project>
