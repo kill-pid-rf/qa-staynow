@@ -48,7 +48,7 @@ class PriceCalculatorTest {
     })
     @DisplayName("BL-30: вихідна ніч — та, що починається у пʼятницю або суботу")
     void weekendNightIsFridayOrSaturday(LocalDate night, String dayName, boolean expected) {
-        // Дефект модуля v1: див. звіт про дефект «BL-30: isWeekendNight» у трекері (мітка module)
+        // Дефект модуля v1: пʼятниця і неділя — BUG-013 (issue #13)
         assertEquals(expected, calc.isWeekendNight(night), dayName + " " + night);
     }
 
@@ -60,7 +60,7 @@ class PriceCalculatorTest {
         LocalDate night = LocalDate.of(2027, 7, 7);
         // Act
         BigDecimal price = calc.nightPrice(base, night);
-        // Assert — дефект модуля v1: див. звіт «BL-50: округлення nightPrice» у трекері
+        // Assert — дефект модуля v1: округлення DOWN замість HALF_UP — BUG-014 (issue #14)
         assertEquals(new BigDecimal("43.33"), price);
     }
 

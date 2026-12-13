@@ -10,7 +10,7 @@
 | Юніт-тестів на учасника (за комітами) | ≥3 | по 6–7: PriceCalculatorTest, BookingValidatorTest, AvailabilityTest |
 | UI-сценаріїв WebDriver | ≥4 | 6 |
 | Дефектів модуля з 6 закладених | ≥3 | 6 |
-| Сценаріїв Selenium IDE | 1–2 | 2 |
+| Сценаріїв Selenium IDE | 1–2 | 1 записаний (TC-005, 13.12.2026, Firefox); відтворення 3 сценаріїв падає через несумісність Selenium IDE з Firefox (`initKeyEvent is not a function`); експорт TC-005 у Java JUnit виконано (S4-06) |
 
 ## Матеріали
 

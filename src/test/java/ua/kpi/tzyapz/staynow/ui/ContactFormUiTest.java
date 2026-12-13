@@ -36,13 +36,19 @@ class ContactFormUiTest extends UiTestBase {
     }
 
     @Test
-    @DisplayName("TC-013 (F-70): тема 4 символи — помилка довжини, подяки немає")
+    @DisplayName("TC-013 (F-70, GUI-60): тема 4 символи — помилка довжини над кнопкою Submit, подяки немає")
     void shortSubjectIsRejected() {
         fillContactForm("38050123456", "Hell", "Booking question for summer.");
         WebElement alert = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#contact .alert")));
+        WebElement submit = driver.findElement(By.xpath("//button[normalize-space()='Submit']"));
         assertAll(
                 () -> assertTrue(alert.getText().contains("Subject must be between 5 and 100 characters")),
                 () -> assertTrue(driver.findElements(
-                        By.xpath("//*[contains(text(),'Thanks for getting in touch')]")).isEmpty()));
+                        By.xpath("//*[contains(text(),'Thanks for getting in touch')]")).isEmpty()),
+                // Очікуваний результат TC-013: помилка над кнопкою Submit (F-70, GUI-60).
+                // На demo падає: блок помилки під кнопкою — BUG-005 (issue #5).
+                () -> assertTrue(alert.getLocation().getY() < submit.getLocation().getY(),
+                        "Помилка має бути над кнопкою Submit: y(alert)=" + alert.getLocation().getY()
+                                + ", y(Submit)=" + submit.getLocation().getY()));
     }
 }

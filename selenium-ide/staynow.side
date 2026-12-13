@@ -3,203 +3,354 @@
   "version": "2.0",
   "name": "staynow",
   "url": "https://automationintesting.online",
-  "tests": [
-    {
-      "id": "8d965d05-9102-493c-b047-b09fed3a1be3",
-      "name": "TC-012 contact form minimal lengths",
-      "commands": [
-        {
-          "id": "789129ef-9b28-4dab-8d40-2c1e71dc71ef",
-          "comment": "",
-          "command": "open",
-          "target": "/",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "fc1f8ada-ee64-4b61-8c9f-8539e7713ca6",
-          "comment": "",
-          "command": "setWindowSize",
-          "target": "1440x900",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "6d90fdbf-9930-4fbc-8c97-511a852e24d0",
-          "comment": "",
-          "command": "waitForElementVisible",
-          "target": "id=name",
-          "targets": [],
-          "value": "10000"
-        },
-        {
-          "id": "de9042fb-d5f3-47b7-b128-d75890be8e6f",
-          "comment": "",
-          "command": "type",
-          "target": "id=name",
-          "targets": [],
-          "value": "Oksana Test"
-        },
-        {
-          "id": "d6d8aec6-05dc-44b8-80e8-bc335399fceb",
-          "comment": "",
-          "command": "type",
-          "target": "id=email",
-          "targets": [],
-          "value": "oksana.test@example.com"
-        },
-        {
-          "id": "1a98632a-6e96-4c48-bcf8-69b5935ee3d7",
-          "comment": "",
-          "command": "type",
-          "target": "id=phone",
-          "targets": [],
-          "value": "38050123456"
-        },
-        {
-          "id": "25f506aa-5895-4d50-839f-7a451f716501",
-          "comment": "",
-          "command": "type",
-          "target": "id=subject",
-          "targets": [],
-          "value": "Hello"
-        },
-        {
-          "id": "bb6ff591-acca-412d-9053-22891cf60b08",
-          "comment": "",
-          "command": "type",
-          "target": "id=description",
-          "targets": [],
-          "value": "Test message 20 chr."
-        },
-        {
-          "id": "852e831b-68eb-4244-a0df-1e5046da90be",
-          "comment": "",
-          "command": "click",
-          "target": "xpath=//button[normalize-space()='Submit']",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "5a89a0bd-5848-4486-829c-3bea225d149b",
-          "comment": "",
-          "command": "waitForElementVisible",
-          "target": "xpath=//*[contains(text(),'Thanks for getting in touch')]",
-          "targets": [],
-          "value": "10000"
-        },
-        {
-          "id": "aed86c6e-1547-416d-9189-706ad0586cac",
-          "comment": "",
-          "command": "assertText",
-          "target": "xpath=//*[contains(text(),'Thanks for getting in touch')]",
-          "targets": [],
-          "value": "Thanks for getting in touch Oksana Test!"
-        },
-        {
-          "id": "9f4ffd42-c70c-4af8-bff0-bf31d0b93534",
-          "comment": "",
-          "command": "assertElementPresent",
-          "target": "xpath=//*[@id='contact']//*[text()='Hello']",
-          "targets": [],
-          "value": ""
-        }
-      ]
-    },
-    {
-      "id": "9a510adf-9f0e-462c-85b8-0ba9e7c940a7",
-      "name": "TC-017 admin login",
-      "commands": [
-        {
-          "id": "4ceff481-9ba5-429f-9753-11d3cc4fd12a",
-          "comment": "",
-          "command": "open",
-          "target": "/admin",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "a4ab343a-81a6-4de1-a38c-2659a14f9b49",
-          "comment": "",
-          "command": "setWindowSize",
-          "target": "1440x900",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "b22251dc-698a-4766-8b0d-31b8b437f9a8",
-          "comment": "",
-          "command": "waitForElementVisible",
-          "target": "id=username",
-          "targets": [],
-          "value": "10000"
-        },
-        {
-          "id": "eec8ae59-c880-4860-b00e-6144096b1a21",
-          "comment": "",
-          "command": "type",
-          "target": "id=username",
-          "targets": [],
-          "value": "admin"
-        },
-        {
-          "id": "41aa927c-0767-4a53-83c2-c9904f7e0afd",
-          "comment": "",
-          "command": "type",
-          "target": "id=password",
-          "targets": [],
-          "value": "password"
-        },
-        {
-          "id": "917a8821-5833-492c-86db-c5251c38ae49",
-          "comment": "",
-          "command": "click",
-          "target": "id=doLogin",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "53c52252-01b3-41aa-88f7-6bb59a4ea9a6",
-          "comment": "",
-          "command": "waitForElementVisible",
-          "target": "id=createRoom",
-          "targets": [],
-          "value": "10000"
-        },
-        {
-          "id": "be9cc99d-2e67-4753-8f2d-7be36c3cfb42",
-          "comment": "",
-          "command": "assertElementPresent",
-          "target": "xpath=//button[normalize-space()='Logout']",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "7dac586f-e26c-4c40-abdd-6d8da56d8689",
-          "comment": "",
-          "command": "click",
-          "target": "xpath=//button[normalize-space()='Logout']",
-          "targets": [],
-          "value": ""
-        }
-      ]
-    }
-  ],
-  "suites": [
-    {
-      "id": "283e31c0-5615-4ab2-810a-ba8a877cb3be",
-      "name": "StayNow smoke",
-      "persistSession": false,
-      "parallel": false,
-      "timeout": 300,
-      "tests": [
-        "8d965d05-9102-493c-b047-b09fed3a1be3",
-        "9a510adf-9f0e-462c-85b8-0ba9e7c940a7"
-      ]
-    }
-  ],
-  "urls": [
-    "https://automationintesting.online/"
-  ],
+  "tests": [{
+    "id": "8d965d05-9102-493c-b047-b09fed3a1be3",
+    "name": "TC-012 contact form minimal lengths",
+    "commands": [{
+      "id": "789129ef-9b28-4dab-8d40-2c1e71dc71ef",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fc1f8ada-ee64-4b61-8c9f-8539e7713ca6",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1440x900",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6d90fdbf-9930-4fbc-8c97-511a852e24d0",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "id=name",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "de9042fb-d5f3-47b7-b128-d75890be8e6f",
+      "comment": "",
+      "command": "type",
+      "target": "id=name",
+      "targets": [],
+      "value": "Oksana Test"
+    }, {
+      "id": "d6d8aec6-05dc-44b8-80e8-bc335399fceb",
+      "comment": "",
+      "command": "type",
+      "target": "id=email",
+      "targets": [],
+      "value": "oksana.test@example.com"
+    }, {
+      "id": "1a98632a-6e96-4c48-bcf8-69b5935ee3d7",
+      "comment": "",
+      "command": "type",
+      "target": "id=phone",
+      "targets": [],
+      "value": "38050123456"
+    }, {
+      "id": "25f506aa-5895-4d50-839f-7a451f716501",
+      "comment": "",
+      "command": "type",
+      "target": "id=subject",
+      "targets": [],
+      "value": "Hello"
+    }, {
+      "id": "bb6ff591-acca-412d-9053-22891cf60b08",
+      "comment": "",
+      "command": "type",
+      "target": "id=description",
+      "targets": [],
+      "value": "Test message 20 chr."
+    }, {
+      "id": "852e831b-68eb-4244-a0df-1e5046da90be",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//button[normalize-space()='Submit']",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5a89a0bd-5848-4486-829c-3bea225d149b",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "xpath=//*[contains(text(),'Thanks for getting in touch')]",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "aed86c6e-1547-416d-9189-706ad0586cac",
+      "comment": "",
+      "command": "assertText",
+      "target": "xpath=//*[contains(text(),'Thanks for getting in touch')]",
+      "targets": [],
+      "value": "Thanks for getting in touch Oksana Test!"
+    }, {
+      "id": "9f4ffd42-c70c-4af8-bff0-bf31d0b93534",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "xpath=//*[@id='contact']//*[text()='Hello']",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "9a510adf-9f0e-462c-85b8-0ba9e7c940a7",
+    "name": "TC-017 admin login",
+    "commands": [{
+      "id": "4ceff481-9ba5-429f-9753-11d3cc4fd12a",
+      "comment": "",
+      "command": "open",
+      "target": "/admin",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a4ab343a-81a6-4de1-a38c-2659a14f9b49",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1440x900",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b22251dc-698a-4766-8b0d-31b8b437f9a8",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "id=username",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "eec8ae59-c880-4860-b00e-6144096b1a21",
+      "comment": "",
+      "command": "type",
+      "target": "id=username",
+      "targets": [],
+      "value": "admin"
+    }, {
+      "id": "41aa927c-0767-4a53-83c2-c9904f7e0afd",
+      "comment": "",
+      "command": "type",
+      "target": "id=password",
+      "targets": [],
+      "value": "password"
+    }, {
+      "id": "917a8821-5833-492c-86db-c5251c38ae49",
+      "comment": "",
+      "command": "click",
+      "target": "id=doLogin",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "53c52252-01b3-41aa-88f7-6bb59a4ea9a6",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "id=createRoom",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "be9cc99d-2e67-4753-8f2d-7be36c3cfb42",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "xpath=//button[normalize-space()='Logout']",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "7dac586f-e26c-4c40-abdd-6d8da56d8689",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//button[normalize-space()='Logout']",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "429d776e-55a0-4526-bc4e-6b7108f37eff",
+    "name": "TC-005 contact form valid",
+    "commands": [{
+      "id": "b254bac1-5937-4fe9-8316-2fdf9104a5e9",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9d110213-8123-45c3-b38d-aaf448da1d50",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "663x691",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "20c03051-ac21-4ba9-ac67-4379449dd33f",
+      "comment": "",
+      "command": "click",
+      "target": "id=name",
+      "targets": [
+        ["id=name", "id"],
+        ["css=#name", "css:finder"],
+        ["xpath=//input[@id='name']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div/input", "xpath:idRelative"],
+        ["xpath=//form/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "82107bec-40c5-4980-a14a-1312d69f0609",
+      "comment": "",
+      "command": "type",
+      "target": "id=name",
+      "targets": [
+        ["id=name", "id"],
+        ["css=#name", "css:finder"],
+        ["xpath=//input[@id='name']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div/input", "xpath:idRelative"],
+        ["xpath=//form/div/input", "xpath:position"]
+      ],
+      "value": "Anton Test"
+    }, {
+      "id": "45f45eec-00b1-4db3-9f76-23d522e1dca2",
+      "comment": "",
+      "command": "click",
+      "target": "id=email",
+      "targets": [
+        ["id=email", "id"],
+        ["css=#email", "css:finder"],
+        ["xpath=//input[@id='email']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "dae95ef2-d75a-426e-84eb-1950e86b2a5a",
+      "comment": "",
+      "command": "type",
+      "target": "id=email",
+      "targets": [
+        ["id=email", "id"],
+        ["css=#email", "css:finder"],
+        ["xpath=//input[@id='email']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "anton.test@example.com"
+    }, {
+      "id": "3ab4a649-3e1e-4021-8e8b-5fd9b2fc9ef1",
+      "comment": "",
+      "command": "click",
+      "target": "id=phone",
+      "targets": [
+        ["id=phone", "id"],
+        ["css=#phone", "css:finder"],
+        ["xpath=//input[@id='phone']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[3]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9035eda2-867a-4106-82e4-fb9551a35092",
+      "comment": "",
+      "command": "type",
+      "target": "id=phone",
+      "targets": [
+        ["id=phone", "id"],
+        ["css=#phone", "css:finder"],
+        ["xpath=//input[@id='phone']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[3]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": "38050765439"
+    }, {
+      "id": "4e76d318-0421-42f9-8ae6-7e45764d707d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.mb-3:nth-child(4)",
+      "targets": [
+        ["css=.mb-3:nth-child(4)", "css:finder"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[4]", "xpath:idRelative"],
+        ["xpath=//form/div[4]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a97030d1-9db0-4f7e-b43e-8ea41583fbb6",
+      "comment": "",
+      "command": "click",
+      "target": "id=subject",
+      "targets": [
+        ["id=subject", "id"],
+        ["css=#subject", "css:finder"],
+        ["xpath=//input[@id='subject']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[4]/input", "xpath:idRelative"],
+        ["xpath=//div[4]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7fe28d5f-b24a-427f-8072-d77204d394ce",
+      "comment": "",
+      "command": "type",
+      "target": "id=subject",
+      "targets": [
+        ["id=subject", "id"],
+        ["css=#subject", "css:finder"],
+        ["xpath=//input[@id='subject']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[4]/input", "xpath:idRelative"],
+        ["xpath=//div[4]/input", "xpath:position"]
+      ],
+      "value": "Booking question"
+    }, {
+      "id": "a2b4d551-a985-4c3a-ba6f-aa5b7934de75",
+      "comment": "",
+      "command": "click",
+      "target": "id=description",
+      "targets": [
+        ["id=description", "id"],
+        ["css=#description", "css:finder"],
+        ["xpath=//textarea[@id='description']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[5]/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a0ed665b-ea17-49e7-a1cd-b52e4c70eb7b",
+      "comment": "",
+      "command": "type",
+      "target": "id=description",
+      "targets": [
+        ["id=description", "id"],
+        ["css=#description", "css:finder"],
+        ["xpath=//textarea[@id='description']", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[5]/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "Checking valid contact form, TC-005."
+    }, {
+      "id": "dcbb3ac9-3ad1-4c29-accf-ce54e0565bbd",
+      "comment": "",
+      "command": "click",
+      "target": "css=.d-grid > .btn",
+      "targets": [
+        ["css=.d-grid > .btn", "css:finder"],
+        ["xpath=(//button[@type='button'])[3]", "xpath:attributes"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/form/div[6]/button", "xpath:idRelative"],
+        ["xpath=//div[6]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Submit')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4444bc6e-189d-4b43-8f50-021fa8d67394",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.p-4 > .h4",
+      "targets": [
+        ["css=.p-4 > .h4", "css:finder"],
+        ["xpath=//section[@id='contact']/div/div/div/div/div/h3", "xpath:idRelative"],
+        ["xpath=//section[3]/div/div/div/div/div/h3", "xpath:position"],
+        ["xpath=//h3[contains(.,'Thanks for getting in touch Anton Test!')]", "xpath:innerText"]
+      ],
+      "value": "Thanks for getting in touch Anton Test!"
+    }]
+  }],
+  "suites": [{
+    "id": "283e31c0-5615-4ab2-810a-ba8a877cb3be",
+    "name": "StayNow smoke",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["8d965d05-9102-493c-b047-b09fed3a1be3", "9a510adf-9f0e-462c-85b8-0ba9e7c940a7"]
+  }],
+  "urls": ["https://automationintesting.online/"],
   "plugins": []
 }

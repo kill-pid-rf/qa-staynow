@@ -33,7 +33,7 @@ class AvailabilityTest {
     @CsvSource({"8, 0.00", "7, 0.00", "6, 500.00", "3, 500.00", "2, 1000.00", "0, 1000.00"})
     @DisplayName("BL-60: плата за скасування на межах 7 і 3 днів")
     void cancellationFeeBoundaries(int days, BigDecimal expectedFee) {
-        // 7 днів на v1 — дефект модуля: див. звіт «BL-60: 7 днів — плата 50 %» у трекері
+        // 7 днів на v1 — дефект модуля BUG-015 (issue #15)
         assertEquals(expectedFee, availability.cancellationFee(TOTAL, days));
     }
 
@@ -51,7 +51,7 @@ class AvailabilityTest {
     @DisplayName("BL-70: виїзд у день заїзду іншого гостя дозволено (інтервали напіввідкриті)")
     void backToBackStaysAllowed() {
         availability.book("101", MAY_10, MAY_12);
-        // Дефект модуля v1: див. звіт «BL-70: суміжні бронювання вважаються перетином» у трекері
+        // Дефект модуля v1: суміжні бронювання вважаються перетином — BUG-016 (issue #16)
         assertAll(
                 () -> assertTrue(availability.isAvailable("101", MAY_12, MAY_12.plusDays(2)), "заїзд у день виїзду"),
                 () -> assertTrue(availability.isAvailable("101", MAY_10.minusDays(2), MAY_10), "виїзд у день заїзду")
