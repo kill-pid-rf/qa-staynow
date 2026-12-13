@@ -1,3 +1,6 @@
-Призначено для експорту проєкту `../staynow.side` у Java JUnit (Selenium IDE → правою кнопкою на наборі «StayNow smoke» → Export → Java JUnit). Експорт довідковий і не збирається Maven.
+Експорт сценаріїв `../staynow.side` у Java JUnit (Selenium IDE → ⋮ біля тесту → Export → Java JUnit). Експорт довідковий і не збирається Maven.
 
-Станом на 10.12.2026 експорт не виконано: розширення Selenium IDE недоступне в Chrome Web Store, є лише версія для Firefox (https://addons.mozilla.org/firefox/addon/selenium-ide/). Сценарії TC-012 і TC-017 покриті WebDriver-тестами `ContactFormUiTest` і `AdminLoginUiTest`.
+- 10.12.2026: експорт не виконано — розширення Selenium IDE недоступне в Chrome Web Store.
+- 13.12.2026 (Панасенко Антон): Selenium IDE встановлено у Firefox, записано TC-005 і експортовано: `TC005contactformvalidTest.java`.
+
+Відтворення в самій IDE падає на командах введення тексту (`type`, `send keys`) з помилкою `n.createEvent(...).initKeyEvent is not a function` — несумісність розширення з поточним Firefox. Скріншоти: [../evidence/](../evidence/).

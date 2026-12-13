@@ -30,4 +30,22 @@ UI-тести (`@Tag("ui")`) за замовчуванням вимкнені; �
 | AdminLoginUiTest | 2 | 0 | 0 |
 | **Разом** | **6** | **0** | **0** |
 
-Перший прогін: 3 з 6 з помилкою `ElementClickInterceptedException` (кнопки «Check Availability» і «Submit» перекривались іншим елементом сторінки) і `TimeoutException` у TC-005 (поле дати React-datepicker не очищалося `clear()`). Це помилки тестів, а не продукту: у ручному прогоні спринту 3 TC-005, TC-012, TC-013 пройшли. Виправлення: метод `UiTestBase.scrollAndClick` (прокручування в центр, за перекриття — клік через JavaScript) і `HomePageUiTest.typeDate` (стирання значення клавішами, закриття календаря Escape). Повторний прогін — 6 з 6 пройшли.
+Перший прогін: 3 з 6 з помилкою `ElementClickInterceptedException` (кнопки «Check Availability» і «Submit» перекривались іншим елементом сторінки) і `TimeoutException` у TC-005 (поле дати React-datepicker не очищалося `clear()`). Це помилки тестів, а не продукту: у ручному прогоні спринту 3 TC-005 і TC-012 пройшли, а TC-013 упав лише через розташування помилки (BUG-005), сама помилка довжини показувалась. Виправлення: метод `UiTestBase.scrollAndClick` (прокручування в центр, за перекриття — клік через JavaScript) і `HomePageUiTest.typeDate` (стирання значення клавішами, закриття календаря Escape). Повторний прогін — 6 з 6 пройшли.
+
+## Повторний прогін UI-тестів після рев'ю
+
+**Дата:** 13.12.2026. **Виконавець:** Панасенко Антон. **Команда:** `mvn test -DexcludedGroups=none -Dtest='*UiTest'`. Demo https://automationintesting.online.
+
+Перевірки TC-013 і TC-018 доповнено тими частинами очікуваного результату, через які ці кейси впали в ручному прогоні спринта 3 (див. [ui-scenarios.md](ui-scenarios.md)).
+
+```
+Tests run: 6, Failures: 2, Errors: 0, Skipped: 0
+```
+
+| Тест | Результат | Дефект |
+|---|---|---|
+| ContactFormUiTest.shortSubjectIsRejected (TC-013) | failed: «Помилка має бути над кнопкою Submit: y(alert)=3204, y(Submit)=3142» | BUG-005 (#5) |
+| AdminLoginUiTest.wrongPasswordDeniesAccess (TC-018) | failed: «Username не позначено як помилкове», «Password не позначено як помилкове» | BUG-006 (#6) |
+| Решта 4 тести | passed | — |
+
+Обидва падіння — дефекти продукту, а не тестів: вони збігаються з фактичним результатом ручного прогону спринта 3.

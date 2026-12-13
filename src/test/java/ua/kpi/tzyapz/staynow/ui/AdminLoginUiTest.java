@@ -3,6 +3,7 @@ package ua.kpi.tzyapz.staynow.ui;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -30,14 +31,29 @@ class AdminLoginUiTest extends UiTestBase {
     }
 
     @Test
-    @DisplayName("TC-018 (F-80): неправильний пароль — доступу немає, показано «Invalid credentials»")
+    @DisplayName("TC-018 (F-80, GUI-70): неправильний пароль — поля позначено помилковими, доступу немає")
     void wrongPasswordDeniesAccess() {
         login("wrongpass1");
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[contains(text(),'Invalid credentials')]")));
+        // Синхронізація: сторінка відреагувала на Login (з'явився блок повідомлення або стан invalid)
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".alert")),
+                ExpectedConditions.presenceOfElementLocated(By.cssSelector(".is-invalid, [aria-invalid='true']"))));
+        WebElement username = driver.findElement(By.id("username"));
+        WebElement password = driver.findElement(By.id("password"));
+        // Очікуваний результат TC-018, крок 3: поля позначено як помилкові (GUI-70).
+        // На demo падає: стан помилки полів відсутній — BUG-006 (issue #6).
+        assertAll(
+                () -> assertTrue(isMarkedInvalid(username), "Username не позначено як помилкове"),
+                () -> assertTrue(isMarkedInvalid(password), "Password не позначено як помилкове"));
         driver.get(BASE_URL + "/admin/rooms");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("doLogin")));
         assertAll(
                 () -> assertTrue(driver.getCurrentUrl().endsWith("/admin"), driver.getCurrentUrl()),
                 () -> assertEquals(0, driver.findElements(By.id("createRoom")).size()));
+    }
+
+    private static boolean isMarkedInvalid(WebElement field) {
+        String cls = field.getAttribute("class");
+        return (cls != null && cls.contains("is-invalid")) || "true".equals(field.getAttribute("aria-invalid"));
     }
 }

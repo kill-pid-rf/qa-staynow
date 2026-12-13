@@ -38,7 +38,7 @@ mvn test -DexcludedGroups=none -Dgroups=ui -Dheaded=true   # лише UI-тес�
 
 - `src/main/java/ua/kpi/tzyapz/staynow/` — модуль бізнес-логіки (3 класи).
 - `src/test/java/ua/kpi/tzyapz/staynow/` — юніт-тести; `ui/` — WebDriver-тести.
-- `selenium-ide/` — сценарії Selenium IDE (запис не виконано: розширення недоступне в Chrome Web Store).
+- `selenium-ide/` — сценарії Selenium IDE (TC-005 записано 13.12.2026 у Firefox, експорт у `export/`; відтворення в IDE падає через несумісність з Firefox).
 - `docs/sprintN/` — досьє якості за спринтами.
 
 Трекер дефектів — GitHub Issues цього репозиторію.

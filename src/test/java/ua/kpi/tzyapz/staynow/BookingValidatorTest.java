@@ -33,7 +33,7 @@ class BookingValidatorTest {
     void nightsRange(int nights, boolean valid) {
         LocalDate in = TODAY.plusDays(10);
         List<BookingError> errors = validator.validate(in, in.plusDays(nights), 2, 2, TODAY);
-        // 30 ночей на v1 — дефект модуля: див. звіт «BL-10: 30 ночей відхиляються» у трекері
+        // 30 ночей на v1 — дефект модуля BUG-011 (issue #11)
         assertEquals(valid, !errors.contains(BookingError.NIGHTS_OUT_OF_RANGE), "отримано " + errors);
     }
 
@@ -49,7 +49,7 @@ class BookingValidatorTest {
     @DisplayName("BL-10: заїзд учора з виїздом у майбутньому — помилка «дата заїзду в минулому»")
     void checkInYesterdayIsRejected() {
         List<BookingError> errors = validator.validate(TODAY.minusDays(1), TODAY.plusDays(2), 1, 2, TODAY);
-        // Дефект модуля v1: перевіряється дата виїзду, а не заїзду — див. звіт у трекері
+        // Дефект модуля v1: перевіряється дата виїзду, а не заїзду — BUG-012 (issue #12)
         assertTrue(errors.contains(BookingError.CHECK_IN_IN_PAST), "отримано " + errors);
     }
 
