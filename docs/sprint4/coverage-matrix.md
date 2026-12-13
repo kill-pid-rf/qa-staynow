@@ -11,12 +11,12 @@
 | BL-10 | Гостей від 1 до місткості | BookingValidatorTest | guestsRange | 0, 1, 3, 4 при місткості 3 | passed | | Панасенко Антон (PR #19) |
 | BL-20 | Телефон «+380» і рівно 9 цифр | BookingValidatorTest | invalidPhones | 8 і 10 цифр, без «+», пробіли, літера | passed | | Панасенко Антон (PR #19) |
 | BL-20 | Email і телефон, коди INVALID_EMAIL / INVALID_PHONE | BookingValidatorTest | contactValidation | коректні й некоректні | passed | | Панасенко Антон (PR #19) |
-| BL-30 | Вихідна ніч — пʼятниця і субота | PriceCalculatorTest | weekendNightIsFridayOrSaturday | чт, пт, сб, нд | failed (пт, нд) | BUG-013 | |
-| BL-40 | Сезонні коефіцієнти на межах | PriceCalculatorTest | seasonFactorOnBoundaries | 15 дат на межах сезонів | passed | | |
-| BL-50 | Округлення ночі HALF_UP | PriceCalculatorTest | nightPriceRoundsHalfUp | 33.33 × 1.30 = 43.329 | failed | BUG-014 | |
-| BL-50 | 6 ночей без знижки | PriceCalculatorTest | sixNightsWithoutDiscount | нд–пт, 615.00 | passed | | |
-| BL-50 | 7 ночей зі знижкою 10 % | PriceCalculatorTest | sevenNightsWithLongStayDiscount | пн–нд, 657.00 | passed | | |
-| BL-50 | Недодатний тариф, виїзд ≤ заїзд — виняток | PriceCalculatorTest | invalidInputThrows | 0, −1, той самий день, день раніше | passed | | |
+| BL-30 | Вихідна ніч — пʼятниця і субота | PriceCalculatorTest | weekendNightIsFridayOrSaturday | чт, пт, сб, нд | failed (пт, нд) | BUG-013 | Мозговой Артем (PR #22) |
+| BL-40 | Сезонні коефіцієнти на межах | PriceCalculatorTest | seasonFactorOnBoundaries | 15 дат на межах сезонів | passed | | Мозговой Артем (PR #22) |
+| BL-50 | Округлення ночі HALF_UP | PriceCalculatorTest | nightPriceRoundsHalfUp | 33.33 × 1.30 = 43.329 | failed | BUG-014 | Мозговой Артем (PR #22) |
+| BL-50 | 6 ночей без знижки | PriceCalculatorTest | sixNightsWithoutDiscount | нд–пт, 615.00 | passed | | Мозговой Артем (PR #22) |
+| BL-50 | 7 ночей зі знижкою 10 % | PriceCalculatorTest | sevenNightsWithLongStayDiscount | пн–нд, 657.00 | passed | | Мозговой Артем (PR #22) |
+| BL-50 | Недодатний тариф, виїзд ≤ заїзд — виняток | PriceCalculatorTest | invalidInputThrows | 0, −1, той самий день, день раніше | passed | | Мозговой Артем (PR #22) |
 | BL-60 | Плата 0 / 50 % / 100 % на межах 7 і 3 днів | AvailabilityTest | cancellationFeeBoundaries | 8, 7, 6, 3, 2, 0 днів | failed (7) | BUG-015 | Панасенко Антон (PR #17) |
 | BL-60 | refund і округлення HALF_UP | AvailabilityTest | refundAndRounding | 1000.00; 100.01 | passed | | Панасенко Антон (PR #17) |
 | BL-70 | Суміжні бронювання дозволені | AvailabilityTest | backToBackStaysAllowed | виїзд = заїзд іншого | failed | BUG-016 | Панасенко Антон (PR #17) |
